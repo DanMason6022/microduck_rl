@@ -71,3 +71,33 @@ Current milestone: Phase 1.1, reproducible local simulation baseline and robot m
 No custom reward engineering, perception, hardware modifications, elaborate new gaits, whole-body controllers or second simulation stack yet. Park good future ideas in the notebook. The roadmap is a sequence of evidence and understanding gates, not a race to March.
 
 Infrastructure assistance is not permission to implement the entire research program autonomously.
+
+## 5. Zero-cost research and AI usage policy
+
+The default additional operational budget is **£0**. This policy takes precedence
+over operational autonomy, convenience, performance, and research deadlines.
+
+- Prioritise local computation, open-source software, and genuinely free services.
+  Never initiate an operation that could incur additional charges without explicit
+  researcher approval. Verify billing conditions and limits; free trials, credits,
+  and free tiers do not guarantee zero expenditure.
+- Do not activate paid APIs, cloud resources, subscriptions, storage upgrades, or
+  automatic billing. Remote GPU compute is the only currently anticipated
+  exception and is not pre-authorised.
+- Any expenditure requires two separate explicit researcher approvals: first for
+  the cost proposal and budget, and a second immediately before execution. Present
+  estimates and maximum costs in GBP, including known taxes and ancillary charges.
+- Paid compute requires enforceable runtime or spending limits. If expenditure
+  cannot be adequately bounded, do not proceed. No automatic paid retries,
+  recurring jobs, or budget extensions.
+- This includes ChatGPT, Codex, and all other AI-assisted research tools. Work
+  within existing subscription entitlements and included usage. Never purchase
+  credits, enable automatic top-ups, upgrade subscriptions, or initiate metered
+  API usage without the two approvals. If included usage is exhausted, pause
+  AI-assisted work until it replenishes.
+- Minimise unnecessary token use, redundant tool calls, repeated investigations,
+  and excessive context loading. Match reasoning effort to task complexity; do
+  not reduce educational quality, technical correctness, or safety to save usage.
+- If cost implications are uncertain, stop and seek clarification.
+- Maintain a cumulative expenditure record in `research/LAB_NOTEBOOK.md` and show
+  the current total in `research/STATUS.md`.

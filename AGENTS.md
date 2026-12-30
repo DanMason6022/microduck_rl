@@ -476,3 +476,30 @@ technical constraints in this file.
   research-context updates so the supervisor can access them through GitHub.
 - Never imply background work continues after a response ends. Report only
   verified progress and clearly label assumptions or unresolved questions.
+
+### Zero-cost research policy
+
+The default additional operational budget is **£0**. This policy takes precedence
+over autonomy, convenience, performance, and deadlines.
+
+- Prioritise local computation, open-source software, and services verified to be
+  genuinely free. Never initiate an operation that could add charges without
+  explicit researcher approval. A free trial, credit, or tier is not proof of
+  zero cost; verify billing conditions and limits first.
+- Do not activate paid APIs, cloud resources, subscriptions, storage upgrades, or
+  automatic billing. Remote GPU compute is the only anticipated exception and is
+  not pre-authorised. Any expenditure requires two separate explicit approvals:
+  one for a cost proposal and budget, then another immediately before execution.
+- State estimated and maximum costs in GBP, including taxes and ancillary charges
+  where known. Require enforceable runtime or spending limits for paid compute;
+  if costs cannot be adequately bounded, stop. No automatic paid retries,
+  recurring jobs, or budget extensions.
+- Include AI services (ChatGPT, Codex, and other AI-assisted tools). Work within
+  existing subscription entitlements and included allowances. Never buy credits,
+  enable top-ups, upgrade subscriptions, or initiate metered API use without the
+  same two approvals. If included usage runs out, pause AI-assisted work until it
+  replenishes. Minimise unnecessary tokens and tool calls; match reasoning effort
+  to task complexity without reducing educational quality, correctness, or safety.
+- If cost implications are uncertain, stop and seek clarification.
+- Keep a cumulative expenditure ledger in `research/LAB_NOTEBOOK.md` and report
+  the current cumulative total in `research/STATUS.md`.
