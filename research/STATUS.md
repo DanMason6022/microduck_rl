@@ -6,7 +6,9 @@
 
 ## Latest verified progress
 
-- Fresh clone confirmed by researcher. `develop` is at `5cb94ac14fdaeca0e0e2b20e076b18761db0aaf`, matching official upstream `develop` at the time of a read-only `git ls-remote` check.
+- Fresh clone confirmed by researcher. Fork `develop` is restored to `5cb94acc14fdaeca0e0e2b20e076b18761db0aaf`, verified equal to live official upstream `develop` after correction.
+- Research documentation is preserved on `research/phase-1` at `3c63962` plus this status/notebook update. The branch is pushed and tracks `origin/research/phase-1`.
+- `main` remains at `2a33a615e7839d2da18d61e737b00cb72c0cc44d`; `phase-1c-changing-training-weights` remains at `740ab3da317fbed126297bee530d679137fcf272`.
 - Apple Silicon (`arm64`); Git 2.51.0, uv 0.12.9, Homebrew 6.0.21.
 - Project `.venv` created with Python 3.12.14 and verified using `uv run --no-sync python --version`.
 - `uv sync --dry-run --locked` resolved 154 packages; 126 would be downloaded/installed. No dependencies have been installed.
@@ -39,6 +41,12 @@
 
 - Review the 126-package full-sync tradeoff versus a minimal CPU-only environment before dependency installation.
 
+## Git branch arrangement
+
+- `develop` is the clean upstream mirror. Research changes belong on `research/phase-1`.
+- The earlier notebook entry omitted one `c` in the baseline SHA; the verified correct SHA is `5cb94acc14fdaeca0e0e2b20e076b18761db0aaf`.
+- The research commit was preserved before `develop` moved. Remote `develop` was updated with an exact-value `--force-with-lease`; remote refs were checked afterward.
+
 ## Next recommended action
 
-Agree on the dependency scope, then perform the chosen install and verify a CPU MuJoCo model/viewer path before proceeding to model inspection.
+Commit and push this status/notebook correction on `research/phase-1`. Then agree on the dependency scope, perform the chosen install, and verify a CPU MuJoCo model/viewer path before proceeding to model inspection.

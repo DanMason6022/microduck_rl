@@ -108,6 +108,18 @@ Record the output and check whether the local clone is fresh and whether `develo
 
 ### YYYY-MM-DD — Short session title
 
+### 2026-12-30 — Preserve research branch and restore upstream develop
+
+- **Current phase/milestone:** Phase 1.1 — local development and model inspection.
+- **Starting evidence:** clean worktree; `develop` and `origin/develop` at research commit `3c63962f0d0653e8dc21e3a1d753089060efc2be`; that commit's parent was the upstream baseline. No `research/phase-1` branch existed at session start.
+- **Upstream verification:** read-only `git ls-remote` returned official `develop` SHA `5cb94acc14fdaeca0e0e2b20e076b18761db0aaf`. Earlier notes omitted one `c` in this SHA; this is the corrected full value.
+- **Preservation:** created and pushed `research/phase-1` at `3c63962` before changing `develop`; verified its live GitHub ref points to the research commit.
+- **Correction:** with researcher approval, reset local `develop` to the verified baseline and updated remote `develop` using `--force-with-lease=refs/heads/develop:3c63962f0d0653e8dc21e3a1d753089060efc2be`. Post-update checks confirmed local fork `develop` and official upstream `develop` both point to `5cb94acc14fdaeca0e0e2b20e076b18761db0aaf`.
+- **Unaffected refs:** `main` remains `2a33a615e7839d2da18d61e737b00cb72c0cc44d`; `phase-1c-changing-training-weights` remains `740ab3da317fbed126297bee530d679137fcf272`.
+- **Git concept:** branches are movable names pointing to commits. Creating `research/phase-1` at the research commit preserved it while allowing `develop` to point back to upstream. A normal push cannot move remote `develop` backward; the approved force-with-lease did so only if the remote still matched the expected research SHA, protecting against an intervening update.
+- **Working state:** now on `research/phase-1`; status and this log entry are pending commit/push.
+- **Next action:** commit and push the status/notebook correction, then resume the dependency-scope decision for local CPU MuJoCo.
+
 - **Current phase/milestone:**
 - **Question / hypothesis:**
 - **Git branch and commit:**
