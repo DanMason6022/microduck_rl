@@ -2,6 +2,15 @@
 
 Record dated observations, hypotheses, commands, actual results, interpretations, uncertainties and next steps. Leave pending facts explicitly unverified.
 
+### Cumulative expenditure ledger
+
+| Date | Item | Additional cost (GBP) | Approval / evidence |
+| --- | --- | ---: | --- |
+| 2026-12-30 | Project baseline established; no paid services or metered operations initiated | £0.00 | Researcher set authorized additional expenditure to £0 |
+| 2026-12-30 | Official public product/reference review and local visualisation implementation; AI usage within included entitlement | £0.00 | No paid service, metered API, cloud resource, credit, or storage service used |
+
+**Cumulative additional project expenditure recorded: £0.00.** Existing subscription charges are not additional project expenditure; no upgrades, credits, top-ups, or metered AI usage were initiated as part of this project work.
+
 ## 2026-12-30 — Initiation and control fundamentals
 
 ### Project context
@@ -106,6 +115,30 @@ Record the output and check whether the local clone is fresh and whether `develo
 - **Next action:** review that tradeoff before installing dependencies; then verify the chosen environment and load the pinned model.
 - **Evidence:** `README.md`; `scripts/infer_policy.py`; `src/mjlab_microduck/bam_servos.py`; `pyproject.toml`; `uv.lock`; uv dry-run output.
 
+### 2026-12-30 — Full locked environment installation and import verification
+
+- **Current phase/milestone:** Phase 1.1 — local environment verification completed; stop before model inspection.
+- **Git branch:** `research/phase-1`.
+- **Environment:** existing project `.venv`, Python 3.12.14.
+- **Installation:** `UV_CACHE_DIR=/tmp/microduck-uv-cache uv sync --locked` completed successfully. The first sandboxed attempt failed because Git could not resolve `github.com` while fetching the pinned BAM dependency; retry with network access succeeded. uv resolved 154 packages, prepared 126, and installed 126. BAM was built from pinned commit `7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec`.
+- **Import/version check:** successfully imported Python, NumPy, MuJoCo, ONNX Runtime, PyTorch, `bam.model`, `bam.mujoco`, and `mjlab_microduck.bam_servos`. Versions: Python 3.12.14; NumPy 2.4.1; MuJoCo 3.10.0; ONNX Runtime 1.24.4; PyTorch 2.9.1; better-actuator-models 1.0.1. Third-party BAM modules resolved inside `.venv`; `bam_servos` resolved from `src/mjlab_microduck`.
+- **Runtime compatibility:** ONNX Runtime providers listed CoreML, Azure, and CPU. `torch.version.cuda` was `None`, expected for this macOS environment. No training or CUDA operation was attempted.
+- **Lock/manifest integrity:** `uv sync --locked --check` checked 126 packages and reported “Would make no changes.” `git diff --exit-code -- pyproject.toml uv.lock` passed; neither dependency file changed.
+- **Interpretation:** the repository's full locked environment is installed and import-verified on Apple Silicon. This verifies dependencies and module imports, not MuJoCo model loading, viewer launch, ONNX policy execution, or simulator performance.
+- **Next action:** commit and push the updated status and notebook on `research/phase-1`; after that, proceed to model inspection/viewer verification.
+
+### 2026-12-30 — Initial static walking-model inspection scaffold
+
+- **Current phase/milestone:** Phase 1.1 — initial MuJoCo model inspection.
+- **Branch/environment:** `research/phase-1`; existing `.venv`, Python 3.12.14; locked sync check reports no changes.
+- **Scene identification:** `microduck_constants.MICRODUCK_WALK_XML` identifies `robot_walk.xml` as the walking robot model. The matching generated scene is `scene_walk.xml`, whose include references `robot_walk.xml`; the robot XML declares `meshdir="assets"`, resolved relative to the XML location. No model or asset files were changed.
+- **Important scope note:** `sim/body_server.py` says its runtime default is `scene.xml`, not `scene_walk.xml`, because walking-model actuator collision defaults can let the robot pass through the floor. This script is for static model/state-layout inspection only and does not step physics.
+- **Artifact:** created `research/experiments/01_inspect_model.py` with MuJoCo import, absolute-path scene loading derived from the script location, `MjData` construction, and `mj_forward`. Six TODOs cover `model.nq`, `model.nv`, `model.nu`, `data.qpos`, `data.qvel`, and `data.ctrl`; each remains unanswered.
+- **Verification:** `UV_CACHE_DIR=/tmp/microduck-uv-cache uv run --no-sync python research/experiments/01_inspect_model.py` succeeded and printed that the walking scene loaded and `MjData` plus forward kinematics were initialized.
+- **Limitations:** successful XML loading does not establish viewer behavior, floor contact, physical simulation fidelity, or the meanings/dimensions of the requested vectors; those are the researcher's TODOs.
+- **Expenditure:** no additional spend; cumulative project expenditure remains £0.
+- **Next action:** researcher runs the script from the repository root, completes the six TODOs, and brings the observed values and interpretation for discussion.
+
 ### YYYY-MM-DD — Short session title
 
 ### 2026-12-30 — Preserve research branch and restore upstream develop
@@ -145,3 +178,30 @@ Record the output and check whether the local clone is fresh and whether `develo
 - Results (including failures):
 - Alternative explanations / reproducibility issues:
 - Conclusion and next experiment:
+
+### 2026-12-30 — Lavender livery and completed initial model/gravity inspection
+
+- **Phase/milestone:** Phase 1.1 — model inspection evidence recorded; cosmetic livery work completed as a separate authorised task.
+- **Branch/state:** worked on `research/phase-1`; prior `AGENTS.md`, `SUPERVISION.md`, `STATUS.md`, `LAB_NOTEBOOK.md`, and `research/experiments/` changes were preserved. No upstream MJCF, assets, training config, dependency manifest, or lockfile was edited.
+- **Official sources checked directly:** Pollen product listing (Lavender variant), Pollen press kit, current official HF simulator, current `app/src/game/variants.js`, and historical simulator commit `2276340406d86e7d6aa51d44162ca75190377ef5`. Current `variants.js` labels `purple` as Lavender, uses the pale-blue `PALE_BLUE` eye-ring target, and defines the other component slots. Historical `#6A52C8` belongs to an older simulator eye-ring palette and is not used.
+- **Colour evidence:** press kit calls its shell swatches calibrated from press photos and gives Lavender `#BFA9CF`. It only specifies yellow trim/beak qualitatively. Current simulator numeric component colours are renderer-specific targets (linear RGB and ACES scene calibration), not manufacturer production specifications. Final provenance and unresolved limitations are in `research/visualisation/COLOUR_REFERENCE.md`.
+- **Implementation:** `research/visualisation/livery.py` applies runtime-only named `MjModel.mat_rgba` overrides for Lavender and restores a per-model snapshot with `apply_livery(model, "original")`. It resolves material ids by name and does not edit MJCF or mesh assets. `preview_livery.py` loads `scene_walk.xml`, selects STAND plus a modestly open beak, sets an oblique camera, supports `L` to toggle original/Lavender, and can save a screenshot.
+- **Visual result:** `research/visualisation/lavender_preview.png` (640×480) was captured locally and compared side-by-side visually with Pollen's official Lavender standing product render. The palette placement is consistent for lavender outer shells, yellow trim/shoes, pale-blue eye ring, soft-purple mouth lining and soles, warm-gray face plate, and dark/gray mechanics. Exact photometric matching is not claimed because MuJoCo lighting/rendering and mesh geometry differ from the studio product render.
+- **Integrity evidence:** on the 15-actuator scene, livery application left checked body masses/inertias/CoM transforms, joint definitions/ranges, DOF dynamics, geom collision/contact geometry and parameters, actuator mappings/limits/gains, sensor layout, gravity, and timestep unchanged. `apply_livery(..., "original")` restored the complete material RGBA array bit-for-bit. Model files themselves were not changed.
+- **Viewer verification:** `uv run mjpython research/visualisation/preview_livery.py` launched and printed its Lavender/toggle prompt; it was closed after confirming startup. Screenshot-only command succeeded: `uv run mjpython research/visualisation/preview_livery.py --screenshot research/visualisation/lavender_preview.png --screenshot-only`.
+- **Model/gravity evidence:** the researcher-edited `research/experiments/01_inspect_model.py` was run. It loaded `scene_walk.xml` and reported `nq=22`, `nv=21`, `nu=15`, initial floating-base Z `0.12 m`, gravity `[0, 0, -9.81] m/s²`, timestep `0.002 s` = 500 Hz. With zero controls, after one physics step Z velocity was `-0.01962 m/s` and Z position `0.11996076 m`; controls remained zero. This is a single-step gravity observation, not a stand/fall simulation.
+- **Conceptual checkpoint:** researcher explicitly reported passing a checkpoint covering PD control, floating-base dynamics, underactuation, domain randomisation, and control decimation. It was not independently re-assessed in this cosmetic task.
+- **Expenditure:** additional project spend £0.00; cumulative recorded additional spend remains £0.00. Official reference review and imagery download used public resources; AI usage remained within existing included entitlement.
+- **Unresolved:** non-shell colours are simulator-derived; actual production colour specifications for accents/hardware were not found. Studio-to-MuJoCo photometric differences remain. No single-joint PD experiment was started.
+- **Next:** review the artifacts, then commit and push relevant research updates. Keep this cosmetic task closed and leave the PD experiment for its separate supervised session.
+
+### 2026-12-30 — Black camera lens preview correction
+
+- **Question / observation:** researcher noted that the lens center looked gray and should remain black.
+- **Source inspection:** `robot_walk.xml` assigns the pale-blue `eye_material` to `eye.stl`, which is an annular ring. The gray `face_part.stl` is visible through its center. `flash_lens.stl` is a distinct, small side component; darkening it alone cannot make the central camera lens black. The official Lavender product render shows a black camera lens inside the pale-blue ring.
+- **Implementation:** added `add_camera_lens_overlay(spec)` in `research/visualisation/livery.py`. It derives the overlay pose from the named eye mesh transform and adds a small ellipsoid to the preview `MjSpec` with the existing dark `flash_lens_material`. It has zero mass and collision masks of zero. The L toggle hides this preview-only cap in the original-appearance view. The upstream MJCF, mesh assets, and material definitions remain unchanged.
+- **Verification:** `.venv/bin/mjpython research/visualisation/preview_livery.py --screenshot research/visualisation/lavender_preview.png --screenshot-only` completed and regenerated the 640×480 local preview. The preview visibly has a black lens center and a pale-blue surrounding ring. The plain `.venv/bin/python` renderer attempt could not create a macOS CoreGraphics context; using MuJoCo's `mjpython` resolved that environment-specific renderer requirement.
+- **Physical integrity:** the augmented preview model was compared with the unmodified compiled scene. The original geom arrays (after excluding only the added cap), body mass/inertia/COM, joint and DOF data, actuator and sensor data, gravity, timestep, and solver options remained identical; the new cap has no collision masks. Livery material restoration remains unchanged.
+- **Interpretation / limitation:** this fixes the component color placement. The cap is a simple dark ellipsoid and does not reproduce the production lens's detailed glass reflections or concentric optical elements. No claim of exact lens material or photometric matching is made.
+- **Expenditure:** £0 additional spend; cumulative additional project expenditure remains £0.
+- **Next action:** review the updated close-up, then commit and push the research updates so the supervisor can access the corrected preview and provenance through GitHub.
