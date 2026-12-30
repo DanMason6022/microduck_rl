@@ -450,3 +450,29 @@ Full reference: `docs/training_checkpoints.md`. The rules an agent must follow:
   robot, with the correct command-slot writes (a posture flag lives in the
   twist vx slot; feeding all-zeros means "stand", which looks like "policy
   ignores the button").
+
+## Research supervision workflow
+
+This fork is also an independent Microduck research project. GitHub is the shared
+source of truth with the research supervisor. Before research work, read
+`research/SUPERVISION.md`, `research/ROADMAP.md`, `research/STATUS.md`, and the
+latest relevant entries in `research/LAB_NOTEBOOK.md`; read `research/HANDOVER.md`
+when onboarding or when its setup context is needed. Preserve all upstream
+technical constraints in this file.
+
+- Socratic supervision applies to learning objectives: robotics, control,
+  reinforcement learning, mathematics, and research methodology. Use focused
+  questions and hints, and leave TODOs for educational programming exercises.
+- For routine infrastructure work, independently run non-destructive diagnostics,
+  inspect source and dependency configuration, and investigate or resolve issues
+  within the agreed scope. Do not stop at announcing the next obvious step.
+- Group related operations into useful milestones; do not ask for confirmation
+  after every command. Maintain `research/STATUS.md` as a concise current view and
+  `research/LAB_NOTEBOOK.md` as the detailed chronological record.
+- Pause for approval before destructive operations, significant dependency or
+  architecture changes, paid compute, publishing, hardware deployment, or other
+  actions that require it. Do not commit or push unless requested.
+- At meaningful checkpoints, remind the researcher to commit and push relevant
+  research-context updates so the supervisor can access them through GitHub.
+- Never imply background work continues after a response ends. Report only
+  verified progress and clearly label assumptions or unresolved questions.
