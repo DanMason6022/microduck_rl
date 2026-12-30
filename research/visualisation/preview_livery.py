@@ -6,6 +6,10 @@ Interactive macOS launch (press L to toggle original/Lavender):
 Headless/offscreen screenshot:
     uv run mjpython research/visualisation/preview_livery.py \\
         --screenshot research/visualisation/lavender_preview.png --screenshot-only
+
+Lens close-up:
+    uv run mjpython research/visualisation/preview_livery.py \\
+        --lens-closeup research/visualisation/lavender_lens_closeup.png --screenshot-only
 """
 
 from __future__ import annotations
@@ -211,13 +215,43 @@ def _camera() -> mujoco.MjvCamera:
     return camera
 
 
+def _lens_camera(model: mujoco.MjModel, data: mujoco.MjData) -> mujoco.MjvCamera:
+    camera = _camera()
+    cap_id = mujoco.mj_name2id(
+        model, mujoco.mjtObj.mjOBJ_GEOM, CAMERA_LENS_OVERLAY_NAME
+    )
+    if cap_id < 0:
+        raise RuntimeError("Camera lens overlay is missing from the preview model")
+    camera.lookat[:] = data.geom_xpos[cap_id]
+    camera.distance = 0.11
+    return camera
+
+
 def _save_screenshot(
-    model: mujoco.MjModel, data: mujoco.MjData, output_path: Path
+    model: mujoco.MjModel,
+    data: mujoco.MjData,
+    output_path: Path,
+    *,
+    camera: mujoco.MjvCamera | None = None,
+    height: int = 480,
+    width: int = 640,
 ) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    with mujoco.Renderer(model, height=480, width=640) as renderer:
-        renderer.update_scene(data, camera=_camera())
-        pixels = renderer.render()
+    scene_option = mujoco.MjvOption()
+    scene_option.geomgroup[CAMERA_LENS_OVERLAY_GROUP] = 1
+    visual_global = model.vis.global_
+    previous_framebuffer = (visual_global.offwidth, visual_global.offheight)
+    visual_global.offwidth = max(visual_global.offwidth, width)
+    visual_global.offheight = max(visual_global.offheight, height)
+    try:
+        with mujoco.Renderer(model, height=height, width=width) as renderer:
+            render_camera = camera if camera is not None else _camera()
+            renderer.update_scene(
+                data, camera=render_camera, scene_option=scene_option
+            )
+            pixels = renderer.render()
+    finally:
+        visual_global.offwidth, visual_global.offheight = previous_framebuffer
     from PIL import Image
 
     Image.fromarray(pixels).save(output_path)
@@ -236,9 +270,14 @@ def main() -> None:
         action="store_true",
         help="save the screenshot and exit without opening the interactive viewer",
     )
+    parser.add_argument(
+        "--lens-closeup",
+        type=Path,
+        help="also save a 1280x960 close-up centered on the camera lens",
+    )
     args = parser.parse_args()
-    if args.screenshot_only and args.screenshot is None:
-        parser.error("--screenshot-only requires --screenshot PATH")
+    if args.screenshot_only and args.screenshot is None and args.lens_closeup is None:
+        parser.error("--screenshot-only requires --screenshot or --lens-closeup")
 
     model, data = _model_and_data()
     physics = _physics_snapshot(model)
@@ -247,6 +286,15 @@ def main() -> None:
 
     if args.screenshot:
         _save_screenshot(model, data, args.screenshot)
+    if args.lens_closeup:
+        _save_screenshot(
+            model,
+            data,
+            args.lens_closeup,
+            camera=_lens_camera(model, data),
+            height=960,
+            width=1280,
+        )
     if args.screenshot_only:
         return
 

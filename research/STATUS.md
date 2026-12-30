@@ -24,7 +24,7 @@
 - The current official press-kit shell swatch `#BFA9CF` is used for outer shells. Current official simulator Lavender slots guide yellow trim/shoes, pale-blue eye ring, soft-purple mouth lining and soles, warm-gray face plate, and gray/dark hardware. The historical `#6A52C8` ring is not used because current `variants.js` assigns Lavender the pale-blue ring.
 - The preview was compared visually with Pollen's official Lavender standing product render. Component placement matches the visible palette; exact photometric matching is not claimed because renderers, lighting, and production/simulation geometry differ.
 - `preview_livery.py` was launched with `mjpython`; screenshot-only capture succeeded. Programmatic checks confirmed 15 actuators, unchanged checked mass/inertia, joints, collision/contact, actuator, sensor, gravity and timestep fields, and exact restoration of original material RGBA.
-- Follow-up lens review confirmed the main camera center appeared gray because upstream `eye.stl` is only an annular ring and exposes the gray face plate; `flash_lens.stl` is a separate side component. Added a small black, non-colliding runtime ellipsoid to the preview scene using the existing dark lens material. The regenerated close-up now shows a black camera lens inside the pale-blue ring; the original-view toggle hides this preview-only cap. Checks against the unmodified scene confirmed the added geom changes no mass, collision, joint, actuator, sensor, gravity, timestep, or solver data.
+- Follow-up lens review confirmed the main camera center appeared gray because upstream `eye.stl` is only an annular ring and exposes the gray face plate; `flash_lens.stl` is a separate side component. Added a black, non-colliding runtime ellipsoid to the preview scene using the existing dark lens material and enlarged it to fill most of the ring opening. Both viewer and screenshot rendering enable its display group; the original-view toggle hides the preview-only cap. The 1280×960 `research/visualisation/lavender_lens_closeup.png` now shows the black center clearly. Checks against the unmodified scene confirmed the added geom changes no mass, collision, joint, actuator, sensor, gravity, timestep, or solver data.
 - README documents CPU policy rehearsal through `scripts/infer_policy.py`; macOS viewer launch uses `uv run mjpython ...`. The default inference path includes BAM actuator modeling.
 
 ## Environment and dependency configuration
@@ -42,7 +42,7 @@
 ## Active work and source files
 
 - No training experiment is active; training has not started. The static gravity step and cosmetic preview were completed locally.
-- Cosmetic artifacts: `research/visualisation/livery.py`, `research/visualisation/preview_livery.py`, `research/visualisation/COLOUR_REFERENCE.md`, and `research/visualisation/lavender_preview.png`.
+- Cosmetic artifacts: `research/visualisation/livery.py`, `research/visualisation/preview_livery.py`, `research/visualisation/COLOUR_REFERENCE.md`, `research/visualisation/lavender_preview.png`, and `research/visualisation/lavender_lens_closeup.png`.
 - Current source references: `src/mjlab_microduck/robot/microduck/robot_walk.xml`, `scene_walk.xml`, and `src/mjlab_microduck/sim/body_server.py`.
 - Detailed chronological evidence: `research/LAB_NOTEBOOK.md`.
 

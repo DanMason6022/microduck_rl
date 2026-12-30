@@ -100,8 +100,8 @@ def add_camera_lens_overlay(spec: mujoco.MjSpec) -> None:
     geom_rotation = geom_rotation.reshape(3, 3)
     mesh_rotation = mesh_rotation.reshape(3, 3)
 
-    # The annulus opening has an 8.65 mm minimum radius. Keep the lens slightly
-    # inside that edge and just forward of the ring's visible inner surface.
+    # The annulus opening has an 8.65 mm minimum radius. Fill most of it while
+    # leaving a narrow border, just forward of the ring's visible inner surface.
     mesh_offset = reference.mesh_pos[mesh_id] + mesh_rotation @ np.array(
         [-0.0038, 0.0, 0.0]
     )
@@ -114,7 +114,7 @@ def add_camera_lens_overlay(spec: mujoco.MjSpec) -> None:
         type=mujoco.mjtGeom.mjGEOM_ELLIPSOID,
         pos=cap_pos,
         quat=cap_quat,
-        size=(0.00045, 0.0065, 0.0065),
+        size=(0.00045, 0.0079, 0.0079),
         material="flash_lens_material",
         contype=0,
         conaffinity=0,

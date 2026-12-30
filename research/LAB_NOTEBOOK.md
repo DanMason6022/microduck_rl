@@ -205,3 +205,20 @@ Record the output and check whether the local clone is fresh and whether `develo
 - **Interpretation / limitation:** this fixes the component color placement. The cap is a simple dark ellipsoid and does not reproduce the production lens's detailed glass reflections or concentric optical elements. No claim of exact lens material or photometric matching is made.
 - **Expenditure:** £0 additional spend; cumulative additional project expenditure remains £0.
 - **Next action:** review the updated close-up, then commit and push the research updates so the supervisor can access the corrected preview and provenance through GitHub.
+
+### 2026-12-30 — Offscreen lens visibility verification
+
+- **Observation:** when the committed preview PNG was reopened for confirmation, the lens center appeared gray. The interactive viewer had enabled the overlay's geom group, but MuJoCo's offscreen renderer had left group 5 hidden by default.
+- **Correction:** `preview_livery.py` now explicitly enables `CAMERA_LENS_OVERLAY_GROUP` in the `MjvOption` passed to `Renderer.update_scene`, matching the interactive viewer configuration.
+- **Verification:** reran `.venv/bin/mjpython research/visualisation/preview_livery.py --screenshot research/visualisation/lavender_preview.png --screenshot-only`; it completed the physical-integrity check and saved the updated 640×480 PNG. An enlarged crop of the eye now visibly shows the black cap inside the pale-blue ring.
+- **Expenditure:** £0 additional spend; cumulative additional project expenditure remains £0.
+- **Next action:** commit and push the screenshot visibility correction and documentation update.
+
+### 2026-12-30 — Clearer camera lens preview
+
+- **Researcher feedback:** the first screenshot and enlarged crop did not make the black lens center clear enough.
+- **Adjustment:** increased the runtime ellipsoid radius from 6.5 mm to 7.9 mm. The measured eye-ring opening has an 8.65 mm minimum radius, leaving a narrow visible border while covering more of the gray face plate. The simulator-derived dark material color was retained.
+- **Close-up artifact:** added `--lens-closeup PATH` to render a 1280×960 image centered on the overlay. The screenshot path temporarily raises MuJoCo's offscreen framebuffer dimensions and restores them afterward; the interactive viewer model and physics settings remain unchanged.
+- **Verification:** the first 1280×960 attempt hit the scene's 640×480 framebuffer limit. After adding temporary render-only framebuffer sizing, `.venv/bin/mjpython research/visualisation/preview_livery.py --screenshot research/visualisation/lavender_preview.png --lens-closeup research/visualisation/lavender_lens_closeup.png --screenshot-only` completed. Visual inspection confirms the central lens is clearly black inside the pale-blue ring. Physical-integrity checks passed.
+- **Expenditure:** £0 additional spend; cumulative additional project expenditure remains £0.
+- **Next action:** commit and push the clearer close-up, updated preview, implementation, and notebook/status evidence.
